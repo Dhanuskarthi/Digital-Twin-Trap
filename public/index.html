@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TwinGuard — Trust Layer for Water Digital Twins</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>TwinGuard — Trust Layer for Water Digital Twins</h1>
+      <p>Real-time cyber-physical verification protecting city digital twins from spoofed & drifting sensor telemetry</p>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-live">Live Monitor &amp; Attack Lab</button>
+      <button class="tab-btn" data-tab="tab-principles">How It Works (Working Principles)</button>
+      <button class="tab-btn" data-tab="tab-bench">25-Scenario Benchmark</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LIVE MONITOR -->
+    <section id="tab-live" class="tab-panel active">
+      <div class="layout">
+        <aside class="card sidebar">
+          <h2>Interactive Attack Lab</h2>
+          <p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px;">
+            Click any sensor on the network map or select below, then inject an attack to see TwinGuard detect, isolate, explain, and recover.
+          </p>
+
+          <button id="btn-guided" class="btn btn-primary">Run 1-Click Guided Demo</button>
+          <div class="btn-row">
+            <button id="btn-play" class="btn" style="text-align:center;">Auto-Stream: OFF</button>
+            <button id="btn-recover" class="btn" style="text-align:center;">Clean +12 min</button>
+          </div>
+
+          <label for="sensor-select">Target Sensor (20-node graph)</label>
+          <select id="sensor-select"></select>
+
+          <label for="zone-select">Target Zone (Coordinated Fake)</label>
+          <select id="zone-select">
+            <option value="Z0">Z0 — Main Source &amp; Tank</option>
+            <option value="Z1">Z1 — Upper Residential</option>
+            <option value="Z2" selected>Z2 — Central Commercial</option>
+            <option value="Z3">Z3 — South Industrial</option>
+          </select>
+
+          <div class="section-title">Inject Cyber-Physical Attacks</div>
+          <button id="btn-spike" class="btn">
+            Inject Spike (+45%)
+            <span class="btn-sub">Caught by Statistical, Spatial &amp; Prediction</span>
+          </button>
+          <button id="btn-drift" class="btn">
+            Inject Slow Drift (+1.2%/min)
+            <span class="btn-sub">Evades static limits; caught by CUSUM &amp; Spatial</span>
+          </button>
+          <button id="btn-coord" class="btn">
+            Inject Coordinated Fake (+25% zone)
+            <span class="btn-sub">Consistent consumers; caught by Physics mass balance</span>
+          </button>
+          <button id="btn-flatline" class="btn">
+            Inject Flatline (stuck value)
+            <span class="btn-sub">Zero variance; caught by Statistical layer</span>
+          </button>
+          <button id="btn-replay" class="btn">
+            Inject Replay (old telemetry)
+            <span class="btn-sub">Phase mismatch; caught by Spatial &amp; Prediction</span>
+          </button>
+
+          <div style="margin-top:10px;">
+            <button id="btn-reset" class="btn btn-danger">Reset Simulation</button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="label">Gate State</div>
+              <div id="kpi-state" class="badge badge-TRUSTED">TRUSTED</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Global Twin Trust</div>
+              <div id="kpi-trust" class="val">1.000</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Automated Control</div>
+              <div id="kpi-auto" class="val" style="color:#4ade80;">ALLOWED</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Quarantined Sensors</div>
+              <div id="kpi-quarantined" class="val">0</div>
+            </div>
+          </div>
+
+          <div id="status-banner" class="status-banner banner-TRUSTED"></div>
+
+          <div class="layers-grid">
+            <div class="layer-card">
+              <div class="layer-head"><span>L1 Statistical</span><span id="l1-score">1.00</span></div>
+              <div class="bar-track"><div id="l1-bar" class="bar-fill" style="width:100%"></div></div>
+              <div class="layer-desc">Rolling Z-score + local outlier + flatline std</div>
+            </div>
+            <div class="layer-card">
+              <div class="layer-head"><span>L2 Spatial (Neighbors)</span><span id="l2-score">1.00</span></div>
+              <div class="bar-track"><div id="l2-bar" class="bar-fill" style="width:100%"></div></div>
+              <div class="layer-desc">Median consensus from physical neighbors</div>
+            </div>
+            <div class="layer-card">
+              <div class="layer-head"><span>L3 Physics (Mass Balance)</span><span id="l3-score">1.00</span></div>
+              <div class="bar-track"><div id="l3-bar" class="bar-fill" style="width:100%"></div></div>
+              <div class="layer-desc">Inflow = Outflow + Consumption + &lt;3% leak</div>
+            </div>
+            <div class="layer-card">
+              <div class="layer-head"><span>L4 Prediction (CUSUM)</span><span id="l4-score">1.00</span></div>
+              <div class="bar-track"><div id="l4-bar" class="bar-fill" style="width:100%"></div></div>
+              <div class="layer-desc">Diurnal baseline forecast + drift accumulator</div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <h3>Live Twin Global Trust Score</h3>
+              <svg id="trust-chart" class="chart-svg" viewBox="0 0 640 260"></svg>
+            </div>
+            <div class="card">
+              <h3>20-Sensor Water Network Map (Click node to target)</h3>
+              <svg id="topology-map" class="chart-svg" viewBox="0 0 640 335"></svg>
+            </div>
+          </div>
+
+          <div class="tables-grid">
+            <div class="card">
+              <h3>Sensor Trust &amp; Sanitization Table</h3>
+              <p style="font-size:0.78rem;color:var(--muted);margin:0 0 8px;">
+                <code>Raw</code> is incoming telemetry; <code>Twin Input</code> is what the digital twin actually receives after quarantine substitution.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Sensor</th><th>Zone</th><th>Trust</th><th>Status</th><th>Raw</th><th>Twin</th><th>Stat</th><th>Spat</th><th>Phys</th><th>Pred</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sensor-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Explainable Alert Log</h3>
+              <p style="font-size:0.78rem;color:var(--muted);margin:0 0 8px;">
+                Every alert names the sensor, zone, triggering layer(s), exact numeric deviation, and action taken.
+              </p>
+              <div id="alert-feed" style="max-height:360px;overflow:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WORKING PRINCIPLES -->
+    <section id="tab-principles" class="tab-panel">
+      <div class="card">
+        <h2>End-to-End Working Principles</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">
+          A city digital twin controls pumps, valves, and pressure zones from live sensor streams. If an attacker manipulates incoming readings, the twin drifts away from physical reality. <strong>TwinGuard</strong> inserts a transparent 4-layer trust verification firewall between sensors and automated twin control.
+        </p>
+        <div class="flow-diagram">
+          <div class="flow-box"><strong>1. Telemetry Stream</strong><br><span style="color:var(--muted)">20 sensors (1 reading/min) across Source → Z1/Z2 → Z3</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box"><strong>2. 4 Detection Layers</strong><br><span style="color:var(--muted)">Each outputs consistency <code>0.0..1.0</code> + numeric reason</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box"><strong>3. Trust Engine</strong><br><span style="color:var(--muted)">Weighted fusion + EMA (<code>α=0.35</code>) + 8-step recovery</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box"><strong>4. Decision Gate</strong><br><span style="color:var(--muted)"><code>TRUSTED</code> / <code>DEGRADED</code> / <code>UNTRUSTED</code> protection</span></div>
+        </div>
+      </div>
+
+      <div class="principles-grid">
+        <div class="card">
+          <h3>Layer 1 — Statistical Consistency</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">
+            Compares each sensor against its own recent 20-minute window using a <strong>rolling Z-score</strong>, a local dynamics outlier check (<code>Δ1</code>, <code>Δ5</code>), and a <strong>flatline variance check</strong> (<code>std &lt; 1e-4</code> over 6 minutes).
+          </p>
+          <p style="font-size:0.84rem;"><strong>Catches:</strong> Sudden spikes and frozen flatline sensors.</p>
+        </div>
+
+        <div class="card">
+          <h3>Layer 2 — Spatial Neighbor Consensus</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">
+            Each sensor has 3–5 topological neighbors. Pairwise linear models fitted on clean baseline predict expected values from each neighbor and take the <strong>Byzantine-robust median</strong>—so one spoofed sensor cannot frame healthy neighbors.
+          </p>
+          <p style="font-size:0.84rem;"><strong>Catches:</strong> Single-sensor spoofing and supplies safe substitute values.</p>
+        </div>
+
+        <div class="card">
+          <h3>Layer 3 — Physics Mass Balance</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">
+            Verifies conservation of mass in every hydraulic zone (<code>Z0–Z3</code>): <code>|Inflow − (Outflow + Consumption)| / Inflow ≤ 4.5%</code> (allowing &lt;3% real pipe leakage + sensor noise).
+          </p>
+          <p style="font-size:0.84rem;"><strong>Catches:</strong> Coordinated fakes where attackers alter multiple consumer meters consistently with each other.</p>
+        </div>
+
+        <div class="card">
+          <h3>Layer 4 — Prediction &amp; Two-Sided CUSUM</h3>
+          <p style="font-size:0.86rem;color:var(--muted);">
+            Forecasts expected readings from the 24-hour diurnal curve and accumulates standardized residuals using <strong>two-sided CUSUM</strong> (<code>k = 0.65</code>) + <strong>EWMA</strong>. Small stealth biases compound rapidly instead of hiding under static min/max limits.
+          </p>
+          <p style="font-size:0.84rem;"><strong>Catches:</strong> Stealth slow drift and replay attacks.</p>
+        </div>
+      </div>
+
+      <div class="gate-grid">
+        <div class="card" style="border-color:rgba(22,163,74,0.6);">
+          <h3 style="color:#4ade80;">TRUSTED (&gt; 0.80)</h3>
+          <p style="font-size:0.85rem;color:var(--muted);">All sensors agree with physics and history. Raw readings pass directly to the digital twin, automated control is <strong>ALLOWED</strong>, and readings snapshot into <code>last-known-good</code>.</p>
+        </div>
+        <div class="card" style="border-color:rgba(245,158,11,0.6);">
+          <h3 style="color:#fbbf24;">DEGRADED (0.50 – 0.80)</h3>
+          <p style="font-size:0.85rem;color:var(--muted);">Suspicious sensors are <strong>QUARANTINED</strong> and replaced by their Layer-2 neighbor consensus estimate. Automated control stays safe while operators review the alert.</p>
+        </div>
+        <div class="card" style="border-color:rgba(239,68,68,0.6);">
+          <h3 style="color:#f87171;">UNTRUSTED (&lt; 0.50)</h3>
+          <p style="font-size:0.85rem;color:var(--muted);">Widespread or severe violation (e.g. coordinated zone attack). Automated twin decisions are <strong>BLOCKED</strong>, system falls back to <code>last-known-good</code>, and a critical alert escalates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BENCHMARK -->
+    <section id="tab-bench" class="tab-panel">
+      <div class="card" style="margin-bottom:14px;">
+        <h2>25-Scenario Automated Attack Benchmark</h2>
+        <p style="font-size:0.86rem;color:var(--muted);">
+          Evaluated offline across 25 scenarios (5 per attack type across different zones and times of day) against a naive 3-sigma static threshold baseline (<code>evaluation/benchmark.py</code>).
+        </p>
+        <svg id="bench-chart" class="chart-svg" viewBox="0 0 720 260"></svg>
+      </div>
+      <div class="card">
+        <h3>Benchmark Summary Table (<code>results.csv</code>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Attack Type</th><th>Scenarios</th><th>TwinGuard Detection</th><th>False Positive Rate</th><th>Mean Detection Delay</th><th>Static 3σ Baseline</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/twinguard.js"></script>
+</body>
+</html>
