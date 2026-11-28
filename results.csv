@@ -1,0 +1,7 @@
+attack_type,scenarios,detection_rate,false_positive_rate,mean_detection_delay_min,static_baseline_detection_rate
+spike,5,1.0,0.0,1.0,0.8
+slow_drift,5,1.0,0.0,8.8,0.6
+coordinated_fake,5,1.0,0.0,0.4,0.0
+flatline,5,1.0,0.0,8.0,0.0
+replay,5,1.0,0.0,1.4,0.0
+OVERALL,25,1.0,0.0,3.92,0.28

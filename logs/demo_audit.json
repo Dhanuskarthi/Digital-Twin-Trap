@@ -1,0 +1,211 @@
+{
+  "transitions": [
+    {
+      "minute": 1948,
+      "from": "TRUSTED",
+      "to": "DEGRADED",
+      "global_trust": 0.7824,
+      "reason": "Global trust changed from TRUSTED to DEGRADED (score=0.782)"
+    },
+    {
+      "minute": 1976,
+      "from": "DEGRADED",
+      "to": "TRUSTED",
+      "global_trust": 0.8221,
+      "reason": "Global trust changed from DEGRADED to TRUSTED (score=0.822)"
+    },
+    {
+      "minute": 1985,
+      "from": "TRUSTED",
+      "to": "DEGRADED",
+      "global_trust": 0.7917,
+      "reason": "Global trust changed from TRUSTED to DEGRADED (score=0.792)"
+    },
+    {
+      "minute": 1997,
+      "from": "DEGRADED",
+      "to": "UNTRUSTED",
+      "global_trust": 0.4982,
+      "reason": "Global trust changed from DEGRADED to UNTRUSTED (score=0.498)"
+    },
+    {
+      "minute": 2001,
+      "from": "UNTRUSTED",
+      "to": "DEGRADED",
+      "global_trust": 0.5033,
+      "reason": "Global trust changed from UNTRUSTED to DEGRADED (score=0.503)"
+    },
+    {
+      "minute": 2025,
+      "from": "DEGRADED",
+      "to": "TRUSTED",
+      "global_trust": 0.8002,
+      "reason": "Global trust changed from DEGRADED to TRUSTED (score=0.800)"
+    }
+  ],
+  "alerts": [
+    {
+      "minute": 1946,
+      "severity": "WARNING",
+      "sensors": [
+        "P-Z2-B"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [
+        "prediction"
+      ],
+      "details": "[prediction] Prediction drift/residual on P-Z2-B (CUSUM=14.1, residual=+8.5% vs forecast 3.58)",
+      "action_taken": "Normal operation: automated twin decisions allowed."
+    },
+    {
+      "minute": 1948,
+      "severity": "WARNING",
+      "sensors": [
+        "P-Z2-B"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [
+        "prediction"
+      ],
+      "details": "[prediction] Prediction drift/residual on P-Z2-B (CUSUM=16.0, residual=+8.8% vs forecast 3.58)",
+      "action_taken": "DEGRADED: Quarantined 1 sensor(s) (P-Z2-B); substituted neighbor estimates and flagged for review."
+    },
+    {
+      "minute": 1976,
+      "severity": "INFO",
+      "sensors": [
+        "P-Z2-B"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [
+        "prediction"
+      ],
+      "details": "Recovered to TRUSTED (global trust=0.82); all sensors consistent.",
+      "action_taken": "Normal operation: automated twin decisions allowed."
+    },
+    {
+      "minute": 1985,
+      "severity": "WARNING",
+      "sensors": [
+        "F-Z2-C1",
+        "F-Z2-C2"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [
+        "physics",
+        "prediction",
+        "spatial",
+        "statistical"
+      ],
+      "details": "[statistical] Statistical anomaly on F-Z2-C1 (z=16.52, IF_score=0.53); [prediction] Prediction drift/residual on F-Z2-C1 (CUSUM=16.0, residual=+25.9% vs forecast 304.60); [spatial] Sensor F-Z2-C1 reads 33.3% above neighbor estimate (actual=383.51, expected=302.75); [physics] Zone Z2 mass balance violated by 18.2% (inflow=530.0, out+cons=647.8)",
+      "action_taken": "DEGRADED: Quarantined 2 sensor(s) (F-Z2-C1, F-Z2-C2); substituted neighbor estimates and flagged for review."
+    },
+    {
+      "minute": 1986,
+      "severity": "WARNING",
+      "sensors": [
+        "F-Z2-C1",
+        "F-Z2-C2",
+        "F-Z2-IN"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [
+        "physics",
+        "prediction",
+        "spatial",
+        "statistical"
+      ],
+      "details": "[prediction] Prediction drift/residual on F-Z2-C1 (CUSUM=16.0, residual=+24.1% vs forecast 304.55); [spatial] Sensor F-Z2-C1 reads 33.1% above neighbor estimate (actual=377.80, expected=297.63); [physics] Zone Z2 mass balance violated by 18.5% (inflow=521.1, out+cons=639.3); [statistical] Statistical anomaly on F-Z2-C1 (z=4.00, IF_score=0.54)",
+      "action_taken": "DEGRADED: Quarantined 3 sensor(s) (F-Z2-C1, F-Z2-C2, F-Z2-IN); substituted neighbor estimates and flagged for review."
+    },
+    {
+      "minute": 1997,
+      "severity": "CRITICAL",
+      "sensors": [
+        "F-Z2-C1",
+        "F-Z2-C2",
+        "F-Z2-IN"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [
+        "physics",
+        "prediction",
+        "spatial"
+      ],
+      "details": "[spatial] Sensor F-Z2-C1 reads 36.5% above neighbor estimate (actual=380.75, expected=292.24); [prediction] Prediction drift/residual on F-Z2-C1 (CUSUM=16.0, residual=+25.5% vs forecast 303.31); [physics] Zone Z2 mass balance violated by 19.6% (inflow=511.7, out+cons=636.3); [prediction] Prediction drift/residual on F-Z2-C2 (CUSUM=16.0, residual=+22.6% vs forecast 208.45)",
+      "action_taken": "UNTRUSTED: Automated decisions BLOCKED; fell back to last-known-good state and escalated alert."
+    },
+    {
+      "minute": 2001,
+      "severity": "WARNING",
+      "sensors": [
+        "F-Z2-C1",
+        "F-Z2-C2",
+        "F-Z2-IN"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [
+        "physics",
+        "prediction",
+        "spatial"
+      ],
+      "details": "[prediction] Prediction drift/residual on F-Z2-C1 (CUSUM=16.0, residual=+24.9% vs forecast 301.30); [physics] Zone Z2 mass balance violated by 18.3% (inflow=517.9, out+cons=633.5); [spatial] Sensor F-Z2-C1 reads 29.9% above neighbor estimate (actual=376.21, expected=303.66); [prediction] Prediction drift/residual on F-Z2-C2 (CUSUM=16.0, residual=+24.6% vs forecast 206.58)",
+      "action_taken": "DEGRADED: Quarantined 3 sensor(s) (F-Z2-C1, F-Z2-C2, F-Z2-IN); substituted neighbor estimates and flagged for review."
+    },
+    {
+      "minute": 2025,
+      "severity": "INFO",
+      "sensors": [
+        "F-Z2-C1",
+        "F-Z2-C2"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [],
+      "details": "Recovered to TRUSTED (global trust=0.80); all sensors consistent.",
+      "action_taken": "Normal operation: automated twin decisions allowed."
+    },
+    {
+      "minute": 2027,
+      "severity": "INFO",
+      "sensors": [
+        "F-Z2-C1",
+        "F-Z2-C2"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [],
+      "details": "Global trust=0.83.",
+      "action_taken": "Normal operation: automated twin decisions allowed."
+    },
+    {
+      "minute": 2029,
+      "severity": "INFO",
+      "sensors": [
+        "F-Z2-C2"
+      ],
+      "zones": [
+        "Z2"
+      ],
+      "layers": [],
+      "details": "Global trust=0.90.",
+      "action_taken": "Normal operation: automated twin decisions allowed."
+    }
+  ]
+}
